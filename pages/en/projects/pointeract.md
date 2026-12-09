@@ -2,7 +2,7 @@
 layout: project
 title: Pointeract
 titleTemplate: Lightweight and Extensible Human Interaction Library
-description: Pointeract is a tiny (1KB core), tree-shakable TypeScript library for robust human gesture detection. Supports mouse, touch, touchpad, and wheel events. A modern, extensible alternative to Hammer.js.
+description: Pointeract is a tiny, tree-shakable TypeScript gesture recognizer with a 1KB core and byte-sized modules. A modern Hammer.js alternative.
 logo: https://pointeract.consensia.cc/logo.svg
 links:
   - name: Documentation
@@ -32,11 +32,29 @@ useLinkIcons({
 
 ## Introduction
 
-Pointeract is a tiny JavaScript/TypeScript utility library focusing on one thing - handling user interactions with DOM elements, e.g. multitouch and touchpad.
+Pointeract is a JavaScript/TypeScript utility library focusing on one thing - handling user interactions with DOM elements, e.g. multitouch and touchpad.
 
-With the unique strength of versatile typings in TypeScript and its dynamic nature, Pointeract has achieved a highly _modular, extendable and efficient_ architecture. Its core bundle size is only **1KB** minified + gzipped, functionalities come from also byte-sized modules. It's fully **tree-shakable**, the fewer modules you use, the smaller your bundle is.
+The core is **1KB** minified + gzipped, functionality ships as byte-sized modules, and it is fully **tree-shakable**, so the fewer modules you use, the smaller your bundle is. The architecture is powered by [SynthKernel](/researches/synthkernel).
 
-Homepage & Documentation: [pointeract.consensia.cc](https://pointeract.consensia.cc).
+The library was born inside [JSON Canvas Viewer](/projects/json-canvas-viewer) as its `InteractionHandler`. The interaction libraries I evaluated for that viewer were either too large, unable to pass my [monkey test](https://pointeract.consensia.cc/development/testing#monkey-test), or both, so I wrote my own. When it turned out excellent enough to become a standalone library, I split it out, and the viewer consumes it back today as a dependency behind its `InteractionHandler`.
+
+## Get Started
+
+Install with your favorite package manager:
+
+```sh
+npm add pointeract
+```
+
+Then simply grab the core class and a module:
+
+```ts
+import { Drag, Pointeract } from 'pointeract';
+
+new Pointeract({ element: yourElement }, [Drag]).start().on('drag', (e) => console.log(e));
+```
+
+Press your mouse or finger to the element and move, the console will log events like a waterfall. There is a live playground at [pointeract.consensia.cc/playground](https://pointeract.consensia.cc/playground), and the full documentation at [pointeract.consensia.cc](https://pointeract.consensia.cc).
 
 ## Supported Features
 
@@ -62,18 +80,19 @@ Missing your desired interaction? [Write your own module](https://pointeract.con
 
 ## How Pointeract Stands Out?
 
-There're already plenty of interaction libraries out there, most famous ones are `d3-drag` + `d3-zoom`, `Interact.js` and `Hammer.js`, but Pointeract is different.
+There are plenty of interaction libraries already; the most famous ones are `d3-drag` + `d3-zoom`, `Interact.js` and `Hammer.js`. Here is how Pointeract compares, with registry data as of December 2026:
 
-| Criteria                                                                                           |                       Pointeract                        | [D3 Drag](https://github.com/d3/d3-drag) + [D3 Zoom](https://github.com/d3/d3-zoom) |     [Hammer.js](https://hammerjs.github.io)     |         [Interact.js](https://interactjs.io)         |
-| :------------------------------------------------------------------------------------------------- | :-----------------------------------------------------: | :---------------------------------------------------------------------------------: | :---------------------------------------------: | :--------------------------------------------------: |
-| **Written in TypeScript?**                                                                         |                           ✅                            |                                         ❌                                          |                       ❌                        |                          ✅                          |
-| **Tree-shakeable?**                                                                                |                           ✅                            |                                         ❌                                          |                       ❌                        |                          ❌                          |
-| **Total Bundle Size (Minified + Gzipped)**                                                         | 👑 [2.7KB](https://bundlejs.com/?q=pointeract%40latest) |          [17KB](https://bundlejs.com/?q=d3-drag%403.0.0%2Cd3-zoom%403.0.0)          | [7KB](https://bundlejs.com/?q=hammerjs%402.0.8) | [28KB](https://bundlejs.com/?q=interactjs%401.10.27) |
-| **Last Updated**                                                                                   |                 👑 Actively Maintained                  |                                        2021                                         |                      2015                       |                         2023                         |
-| **Versatility**                                                                                    |         Pointer and Wheel Related + Some Utils          |                      👑 Pointer and Wheel Related + Ecosystem                       |                 Pointer Related                 |        Pointer Related + Comprehensive Utils         |
-| **Support**                                                                                        |       👑 Mouse, Mouse Wheel, Touch, and Touchpad        |                               ⚠️ No Touchpad Support                                |      ⚠️ No Touchpad or Mouse Wheel Support      |        ⚠️ No Touchpad or Mouse Wheel Support         |
-| **Robust (Passes [Monkey Test](https://pointeract.consensia.cc/development/testing#monkey-test))** |                           ✅                            |                                         ✅                                          |                ❌ Element Jerks                 |         ❌ Element Ignores the Second Touch          |
-| **Extensible?**                                                                                    |                           ✅                            |                                         ❌                                          |                       ❌                        |                          ❌                          |
+| Criteria | Pointeract | [D3 Drag](https://github.com/d3/d3-drag) + [D3 Zoom](https://github.com/d3/d3-zoom) | [Hammer.js](https://hammerjs.github.io) | [Interact.js](https://interactjs.io) |
+| :-- | :-: | :-: | :-: | :-: |
+| **Written in TypeScript?** | ✅ | ❌ | ❌ | ✅ |
+| **Tree-shakeable?** | ✅ | ❌ | ❌ | ❌ |
+| **Total Bundle Size (Minified + Gzipped)** | [3KB](https://bundlejs.com/?q=pointeract%40latest) | [17KB](https://bundlejs.com/?q=d3-drag%403.0.1%2Cd3-zoom%403.0.1) | [7KB](https://bundlejs.com/?q=hammerjs%402.0.10) | [28KB](https://bundlejs.com/?q=interactjs%401.10.29) |
+| **Versatility** | Pointer and Wheel Related + Some Utils | 👑 Pointer and Wheel Related + Ecosystem | Pointer Related | Pointer Related + Comprehensive Utils |
+| **Support** | 👑 Mouse, Mouse Wheel, Touch, and Touchpad | ⚠️ No Touchpad Support | ⚠️ No Touchpad or Mouse Wheel Support | ⚠️ No Touchpad or Mouse Wheel Support |
+| **Robust (Passes [Monkey Test](https://pointeract.consensia.cc/development/testing#monkey-test))** | ✅ | ✅ | ❌ Element Jerks | ❌ Element Ignores the Second Touch |
+| **Extensible?** | ✅ | ❌ | ❌ | ❌ |
+
+Pointeract covers the pointer and wheel domain, nothing else. There is no snapping or inertia layer like Interact.js's, and no charting ecosystem like D3's. Compose it with whatever does the rest.
 
 ## License
 

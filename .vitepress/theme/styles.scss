@@ -3,27 +3,6 @@
 	--vp-home-hero-image-filter: none !important;
 }
 
-// Vue Carousel
-.carousel {
-	--vc-nav-color: var(--vp-c-text-1);
-	--vc-nav-width: 40px;
-	--vc-nav-height: 40px;
-	--vc-nav-color-hover: var(--vp-c-brand-1);
-	.carousel__next,
-	.carousel__prev {
-		transition: color 0.2s;
-	}
-	.carousel__viewport {
-		mask-image: linear-gradient(
-			to right,
-			transparent,
-			black 20px,
-			black calc(100% - 20px),
-			transparent
-		);
-	}
-}
-
 // canvas viewer
 .canvas-viewer {
 	width: 100%;

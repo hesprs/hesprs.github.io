@@ -1,7 +1,7 @@
 import type { App } from 'vue';
 import '@/styles.scss';
-import Theme from 'vitepress-theme-trito';
 import ProjectPage from '@/ProjectPage.vue';
+import Theme from 'vitepress-theme-trito';
 
 const theme = {
 	enhanceApp({ app }: { app: App }) {

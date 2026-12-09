@@ -1,8 +1,8 @@
 ---
 layout: project
 title: SynthKernel
-titleTemplate: Novel Modular Architecture for TypeScript
-description: SynthKernel is a novel architecture for modular monolith development in TypeScript. It leverages the power of type orchestration and runtime dynamics to deliver a type-safe, scalable, and highly modular software paradigm.
+titleTemplate: Type-Safe Module Composition for TypeScript
+description: SynthKernel is a minimalist TypeScript architecture where plain classes compose into a shared context and the type system merges their APIs into a facade.
 logo: https://github.com/hesprs/synthkernel/raw/main/assets/logo.svg
 links:
   - name: GitHub Repository
@@ -11,127 +11,86 @@ links:
   - name: Whitepaper
     url: 'https://github.com/hesprs/synthkernel/blob/main/whitepaper.ipynb'
     color: '#f37726'
+  - name: npm
+    url: https://www.npmjs.com/package/synthkernel
+    color: '#EA2039'
 head:
   - - meta
     - name: keywords
-      content: SynthKernel, Typescript Architecture, modular monolith, type-safe architecture, inversion of control TypeScript, AI-native software architecture, agentic coding, TypeScript module orchestration, TypeScript facade pattern, scalable TypeScript backend, TypeScript dependency injection, agent skill
+      content: SynthKernel, TypeScript architecture, modular monolith, module composition, createContext, type-safe composition, Inversion of Control, structural typing, facade pattern, microkernel, AI-native, agent skill
 ---
 
 <script setup>
 import canvas from '$/assets/synthkernel.canvas';
 import Viewer from '$/components/CanvasViewer.vue';
-import { IconBrandGithub, IconFileSpark }  from '@tabler/icons-vue';
+import { IconBrandGithub, IconBrandNpm, IconFileSpark }  from '@tabler/icons-vue';
 import useLinkIcons from '$/composables/link-icons';
 useLinkIcons({
     'GitHub Repository': IconBrandGithub,
     'Whitepaper': IconFileSpark,
+    'npm': IconBrandNpm,
 });
 </script>
 
-## Abstract
+## Introduction
 
-For decades, developers have sought the balance between the simplicity of a monolith and the maintainability of microservices by turning to **modular monolith**. Yet, the implementation of this pattern often falters under the weight of complex inheritance and coupling, manual registry maintenance, and configuration drift.
+SynthKernel is a minimalist TypeScript architecture for building structured modular monoliths, combining OOP, advanced generics, and the Facade pattern to push Inversion of Control through structural typing. The library ships `createContext`, type utilities, and reactive primitives, and nothing else. Event systems, registries, logging, persistence, and extensibility are all modules composed through the same primitive.
 
-**SynthKernel** proposes a **novel architectural paradigm** for structuring a modular monolith. By leveraging advanced TypeScript generics, extreme Inversion of Control, and a strict Loader-Module separation, SynthKernel ensures that modularity is enforced by the type system itself. This article explores the architecture's unique approach to type orchestration, its AI-native design philosophy, and how it eliminates the friction traditionally associated with modular development.
+`createContext` takes an ordered array of module classes, instantiates each with a shared context object, merges the keys they contribute through their constructor and `root`, and injects the result back. Modules are plain classes, with no base class, no DI container, and no decorators. The class that creates a context becomes a facade exposing the composed APIs, and the type system merges every module's contributed keys into that facade, so adding a feature augments runtime behavior and static types together, with zero configuration drift.
 
-**→ [Explore the GitHub Repository](https://github.com/hesprs/synthkernel)**
+It is not a hypothetical design, either. The architecture was born inside [JSON Canvas Viewer](/projects/json-canvas-viewer), and three projects run it today: [Sync Engine](/projects/sync-engine), [Pointeract](/projects/pointeract), and JSON Canvas Viewer itself, where it started. The repo holds an executable whitepaper, an agent skill, and an npm package (`synthkernel`, research stage).
 
-## The Architectural Friction Problem
+## How It Composes
 
-While the benefits of modular design are well-documented, the **mechanics** of implementation remain painful. Traditional approaches typically suffer from flaws below:
+The context is an API pool of stable APIs and shared configuration, not a store of volatile runtime data. Transient state lives in factories that modules expose via `root`.
 
-1.  **The God Object Loader:** The central loader accumulates business logic, becoming a bottleneck for maintenance.
-2.  **Manual Registry Drift:** Developers must manually update interface definitions when adding new modules, leading to mismatches between code and types.
-3.  **Weak Encapsulation:** Modules import each other directly, creating tight coupling that defeats the purpose of modularity.
-4.  **Module Entanglement:** Even with modular design, the complexity of inter-modular dependencies and inheritance can also become unmanageable.
+The flow is unidirectional. `preMerge` values merge before module construction and flow down, and what modules expose through `root` flows up. Modules read their siblings through the injected context, never through imports, and a later module can wrap or override an earlier module's APIs in its constructor, which is where middleware belongs.
 
-SynthKernel addresses these issues not by changing the goal (modular monolith), but by **reinventing the structure**. It shifts the center of gravity from the Loader to the Modules, using the type system to automate what was previously manual labor.
+The module array is static by design. `__addModule__` is reserved for plugins your users install, and those join the same context and the same types.
 
-## What Makes SynthKernel Novel?
-
-SynthKernel is a low-level system design approach that pushes the philosophy of **Inversion of Control (IoC)** to its extremum. Its novelty lies in three core architectural decisions:
-
-### 1. Modules Are the Center
-
-In most frameworks, the Loader (or Framework Core) provides the APIs. In SynthKernel, **Modules are the actual center of the entire application**. Modules define APIs, execute real logic, and wire themselves via dependency injection. The Loader acts solely as a lifecycle manager and a facade. It contains **no business logic**.
-
-### 2. Type Orchestration
-
-SynthKernel uses advanced TypeScript generics to automatically merge module interfaces into the Loader's type definition.
-
-For example, ff a module contributes a method `dispatch()`, the Loader's type automatically gains `dispatch()`. If the module is removed, the method vanishes from the type, triggering a compile-time error if still referenced. This can eliminate drift with type system becoming the single source of truth.
-
-### 3. Runtime Augmentation
-
-Modules physically attach their methods to the Loader instance at runtime via a controlled `augment()` mechanism. This ensures that the **static type safety matches the runtime behavior**, a rare achievement in dynamic languages.
-
-## Core Architecture Overview
-
-A SynthKernel implementation consists of a central Loader and flat Modules, structured strictly to ensure clarity and AI compatibility.
+An application built this way is clearly representable as a tree diagram, and the philosophy is universally applicable across software, OS design, and robotics.
 
 <Viewer :canvas />
 
-### Components
+This fits plugin-extensible applications and monolith refactors well. Under 200 lines of code a plain monolith is clearer, and projects that want decorator-based DI or topological dependency resolution should look elsewhere.
 
-- **`index.ts` (Loader):** The entry point. Defines base options and lifecycle hooks.
-- **`BaseModule.ts`:** The abstract base class all modules extend.
-- **`types.ts`:** Core utility types for orchestration (`Orchestratable`).
-- **`[ModuleName].ts`:** Self-contained logic units that augment the Loader.
+## The Type Inspector
 
-## The AI-Native Advantage
+The npm package ships a command line tool as well. `synthkernel <file-path> <type-alias>` resolves one type alias from one TypeScript project and prints a standalone type-alias declaration. A composed facade type is deep generic territory, and the inspector runs the real TypeScript compiler to show what it actually resolved to.
 
-SynthKernel is designed not just for humans, but for **agentic coding**. AI models perform best when constrained by strict guidelines and patterns (similar to how they excel with React or Vue). SynthKernel imposes strict conventions in file names (`index.ts`, `BaseModule.ts`), class structures, and naming rules are standardized. It also enforces the clear separation between Loader (lifecycle) and Modules (logic), which reduces the risk of AI entangling themselves as well as the codebase into a spaghetti.
+## History
 
-### Agent Skill
+SynthKernel started as JSON Canvas Viewer's internal problem. The viewer's v3.1 line ran a manual registry at its core, and everything hung off it.
 
-SynthKernel provides an official **Agent Skill** to assist in scaffolding and maintenance. This ensures that AI-generated code adheres to the architecture's strict standards.
+Through the fluctuation months of October 2025 to January 2026, the internals went from that registry to OmniKernel, a kernel project now buried in time. It was never published, survives only as vendored tarballs in the viewer's git history, and was built around a literal registry of callable functions. By its alpha it even shipped a CLI to hunt down manual registration calls across source code. Then one commit dropped the kernel and brought in a standard DI container; the module system that followed is the blueprint SynthKernel was named from. SynthKernel became its own repo in February 2026, the viewer aligned with the named architecture, and the whitepaper work began.
 
-**Install the Skill:**
+The "phenomenal redesign" landed in June 2026 and shipped the next month as 0.1.0. The wiring moved into the type system, the scaffolding classes that used to hold the architecture together were gone, and the runtime shrank to the single `createContext` primitive.
 
-```bash
+The orchestration leans on `NoInfer` (TypeScript 5.4+). It is the same operator the abandoned old `tslab` kernel could not support, which is a story of its own on the [Jupyter Bun](/projects/jupyter-bun) page.
+
+## The Whitepaper
+
+The whitepaper ships as an executable [Jupyter Notebook](https://github.com/hesprs/synthkernel/blob/main/whitepaper.ipynb) and as a plain [Markdown file](https://github.com/hesprs/synthkernel/blob/main/whitepaper.md). The notebook is the canonical form. Code without execution is trash. It runs on [Jupyter Bun](/projects/jupyter-bun), the TypeScript kernel built for exactly this. After cloning the repo:
+
+```sh
+bun install
+bun jupyter-bun install # register the TS kernel
+```
+
+Then open `whitepaper.ipynb` in your viewer and choose the TypeScript kernel.
+
+## The Agent Skill
+
+SynthKernel is AI-native, and the repo ships an agent skill to make coding agents comfortable inside a SynthKernel project. It teaches the composition rules and carries a worked example, so agents scaffold modules instead of guessing. Install it with:
+
+```sh
 npx skills add hesprs/synthkernel
 ```
 
-This allows coding agents to automatically generate modules, split bloated logic, and maintain the project structure without human intervention.
-
-## When to Use SynthKernel
-
-SynthKernel is a powerful tool, but it is not a silver bullet. It is best suited for specific contexts where structure and type safety are paramount.
-
-### Ideal Use Cases
-
-- **Backend Services:** Complex business logic requiring clear modular boundaries.
-- **CLI Applications:** Modular commands that need shared configuration.
-- **Automation Engines:** Pluggable workflows with strict lifecycle management.
-- **Canvas Rendering Systems:** Composable layers with shared state.
-- **Large Modular Monoliths:** Projects exceeding 5,000 LOC where structure is critical.
-
-### When Not to Use
-
-- **Frontend UI:** React, Vue, and Svelte have their own established conventions.
-- **Simple Scripts:** For projects under 200 LOC, a classical monolith is more convenient.
-- **Fixed Architecture Projects:** If you cannot refactor existing conventions, SynthKernel may not fit.
-
-## Getting Started
-
-SynthKernel is design philosophy, not a library or software. You can try to kick off a sample project that experiment with SynthKernel.
-
-### Prerequisites
-
-- **TypeScript 5.0+**
-- **A JavaScript Runtime (including browsers)**
-- **A DI Library**
-
-### Resources
-
-- [**README**](https://github.com/hesprs/synthkernel): Walk you though what SynthKernel is and how to setup skill and whitepaper.
-- [**Whitepaper**](https://github.com/hesprs/synthkernel/blob/main/whitepaper.ipynb): Read the executable TypeScript whitepaper in Jupyter Notebook format.
-- [**Example**](https://github.com/hesprs/synthkernel/tree/main/skill/example): Explore the `PolisAlert` demo project.
-
 ## Research & Licensing
 
-SynthKernel is an **experimental, open-source research project** maintained by Hēsperus. It is licensed to encourage both adoption and collaboration.
+SynthKernel is an **experimental, open-source research project** maintained by Hēsperus.
 
-- **Architecture Whitepaper & README:** [CC BY 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-- **Agent Skill:** [MIT License](https://mit-license.org/)
+- **Architecture Whitepaper & README:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Agent Skill & `synthkernel` npm package:** [MIT License](https://mit-license.org/)
 - **Copyright:** © 2026 Hesprs (Hēsperus)

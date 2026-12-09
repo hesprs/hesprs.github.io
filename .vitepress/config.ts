@@ -1,11 +1,12 @@
 // oxlint-disable import/no-nodejs-modules
-import type { ThemeConfig } from 'vitepress-theme-trito';
+import vueJsx from '@vitejs/plugin-vue-jsx';
 import { resolve } from 'node:path';
 import canvas from 'vite-plugin-json-canvas';
 import { defineConfig } from 'vitepress';
+import type { ThemeConfig } from 'vitepress-theme-trito';
 
 function p(path: string) {
-	return resolve(__dirname, '..', path);
+	return resolve(import.meta.dirname, '..', path);
 }
 
 export default defineConfig<ThemeConfig>({
@@ -34,7 +35,7 @@ export default defineConfig<ThemeConfig>({
 				footer: {
 					copyright: 'Copyright © 2025-2026 Hēsperus',
 					message:
-						'All content licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> License.',
+						'Content licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> License',
 				},
 				nav: [
 					{ link: '/', text: 'Home' },
@@ -42,16 +43,17 @@ export default defineConfig<ThemeConfig>({
 						items: [
 							{ link: '/projects/pointeract', text: 'Pointeract' },
 							{ link: '/projects/json-canvas-viewer', text: 'JSON Canvas Viewer' },
+							{ link: '/projects/jupyter-bun', text: 'Jupyter Bun' },
 							{ link: '/projects/trito', text: 'Trito' },
-							{
-								link: '/projects/sync-engine',
-								text: 'Sync Engine',
-							},
+							{ link: '/projects/sync-engine', text: 'Sync Engine' },
 						],
 						text: 'Projects',
 					},
 					{
-						items: [{ link: '/researches/synthkernel', text: 'SynthKernel' }],
+						items: [
+							{ link: '/researches/synthkernel', text: 'SynthKernel' },
+							{ link: '/researches/consensia', text: 'Consensia' },
+						],
 						text: 'Researches',
 					},
 				],
@@ -76,7 +78,7 @@ export default defineConfig<ThemeConfig>({
 				footer: {
 					copyright: '版权所有 © 2025-2026 Hēsperus',
 					message:
-						'所有内容依据 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可证授权。',
+						'内容依据 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可证授权。',
 				},
 				nav: [
 					{ link: '/zh-Hans/', text: '首页' },
@@ -87,26 +89,25 @@ export default defineConfig<ThemeConfig>({
 								link: '/zh-Hans/projects/json-canvas-viewer',
 								text: 'JSON Canvas Viewer',
 							},
+							{ link: '/zh-Hans/projects/jupyter-bun', text: 'Jupyter Bun' },
 							{ link: '/zh-Hans/projects/trito', text: 'Trito' },
-							{
-								link: '/zh-Hans/projects/sync-engine',
-								text: 'Sync Engine',
-							},
+							{ link: '/zh-Hans/projects/sync-engine', text: 'Sync Engine' },
 						],
 						text: '项目',
 					},
 					{
-						items: [{ link: '/zh-Hans/researches/synthkernel', text: 'SynthKernel' }],
+						items: [
+							{ link: '/zh-Hans/researches/synthkernel', text: 'SynthKernel' },
+							{ link: '/zh-Hans/researches/consensia', text: 'Consensia' },
+						],
 						text: '研究',
 					},
 				],
 			},
-			title: '赫斯珀里',
+			title: 'HESPERI',
 		},
 	},
-	markdown: {
-		image: { lazyLoading: true },
-	},
+	markdown: { image: { lazyLoad: true } },
 	outDir: p('dist'),
 	rewrites: { 'en/:rest*': ':rest*' },
 	sitemap: { hostname: 'https://hesprs.github.io' },
@@ -123,16 +124,9 @@ export default defineConfig<ThemeConfig>({
 		],
 	},
 	vite: {
-		plugins: [canvas()],
+		plugins: [canvas(), vueJsx()],
 		publicDir: p('public'),
-		resolve: {
-			alias: {
-				$: p('pages'),
-				'@': p('.vitepress/theme'),
-			},
-		},
-		ssr: {
-			noExternal: ['vitepress-theme-trito'],
-		},
+		resolve: { alias: { $: p('pages'), '@': p('.vitepress/theme') } },
+		ssr: { noExternal: ['vitepress-theme-trito'] },
 	},
 });

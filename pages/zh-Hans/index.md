@@ -1,13 +1,15 @@
 ---
 layout: home
 unstyled: true
+pageClass: landing-cards
 
 hero:
-  name: 赫斯珀里
+  name: HESPERI
   tagline: 关于 Hēsperus
 ---
 
 <script setup>
-import Cards from "./LandingCards.vue"
+import Cards from "$/components/LandingCards.vue"
+import { zh } from "$/i18n"
 </script>
-<Cards />
+<Cards :i18n=zh />

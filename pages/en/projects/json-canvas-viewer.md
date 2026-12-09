@@ -39,44 +39,88 @@ useLinkIcons({
 
 <Viewer />
 
-Above illustration of the architecture of JSON Canvas Viewer is an instance of itself, with modules [`Minimap`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#minimap), [`Controls`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#controls), and [`MistouchPreventer`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#mistouch-preventer) loaded.
+The architecture illustration above is rendered by the viewer itself, with the [`Minimap`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#minimap), [`Controls`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#controls), and [`MistouchPreventer`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#mistouch-preventer) modules loaded.
 
 ## Introduction
 
-[Obsidian](https://obsidian.md) ships a powerful tool called [JSON Canvas](https://jsoncanvas.org), it enables me to think in a non-linear style, perfect for usages like complex state machines or dependency graphs. While it's sufficient for personal use, it's hard to share with others since there's no mature way to view it outside Obsidian.
+[Obsidian](https://obsidian.md) ships a powerful tool called [JSON Canvas](https://jsoncanvas.org). It enables me to think in a non-linear style, perfect for usages like complex state machines or dependency graphs. While it's sufficient for personal use, it's hard to share with others since there's no mature way to view it outside Obsidian.
 
-`JSON Canvas Viewer` comes to solve this problem, it is a TypeScript-based viewer for JSON Canvas files that enables users to view and interact with canvases directly in a browser, or embed the viewer in websites with ease. It is built without a framework so it is easily embeddable into any framework.
+`JSON Canvas Viewer` comes to solve this problem. It is a TypeScript-based viewer for JSON Canvas files that renders and interacts with canvases directly in a browser, or embeds into websites with ease. It is a viewer, not an editor, and it does not create or modify canvases; it targets the JSON Canvas spec, current version 1.0. It is built without a framework, so it drops into any framework.
+
+## Quick Start
+
+Copy this into an HTML file and open it. The `chimp` version is a single-file build designed for exactly this kind of fast trial; you only need a canvas file, and [the repo ships a demo one](https://github.com/hesprs/json-canvas-viewer/blob/main/packages/shared/demo.canvas).
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐒 Canvas Viewer</title>
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body></body>
+  <script type="module">
+    import { JSONCanvasViewer, parser, fetchCanvas } from 'https://unpkg.com/json-canvas-viewer';
+    new JSONCanvasViewer({
+      container: document.body, // The element to attach the viewer to
+      canvas: await fetchCanvas('path/to/your.canvas'), // remember to prepare your canvas
+      parser,
+    });
+  </script>
+</html>
+```
+
+For full elaboration about the instantiation and APIs, refer to [the documentation](https://github.com/hesprs/json-canvas-viewer/wiki).
 
 ## Features
 
 - View JSON Canvas files (`.canvas`) in a web browser
-- Embed into websites easily
-- Interactive pan and zoom functionality
-- Can display 100% of canvas features described in the [official spec](https://jsoncanvas.org/spec/1.0/)
+- Displays 100% of canvas features described in the [official spec](https://jsoncanvas.org/spec/1.0/)
 - Responsive design with mobile and touchpad adaptation
-- Supports Lazy loading
+- Supports lazy loading
 - TypeScript native
 - Modern aesthetics with light and dark mode support
-- A [chimp version](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#-chimpanzee-version) specially designed for fast trial is available
 - 🔥 More performant than rendering canvases in Obsidian!
-- 🧩 Out-of-the-box extensibility and tree-shaking powered by [SynthKernel](/researches/synthkernel) architecture, current optional modules include:
-  - [`Minimap`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#minimap) for easy navigation
-  - [`Controls`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#controls) displays zoom in/out and fullscreen buttons
-  - [`MistouchPreventer`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#mistouch-preventer) prevents the canvas from intercepting page scroll.
-  - [`DebugPanel`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#debug-panel) displays scale and position data.
 
 ## Integration
 
-JSON Canvas Viewer currently can work seamlessly with the following techstacks / technologies (including but not limited to):
+This is a monorepo containing the core viewer and a set of adaptors for popular paradigms:
 
-- ✅ Vanilla JS/TS: [natural support](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#vanilla-jsts) - `json-canvas-viewer`
-- ✅ Prerendering: [`renderToString`](https://github.com/hesprs/json-canvas-viewer/wiki/4-%F0%9F%96%87%EF%B8%8F-Prerendering) - `json-canvas-viewer`
-- ✅ Vite: [Vite Plugin](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#vite) - `vite-plugin-json-canvas`
-- ✅ Vue: [Vue Component](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#vue) - `@json-canvas-viewer/vue`
-- ✅ React: [React Component](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#react) - `@json-canvas-viewer/react`
-- ✅ Preact: [Preact Component](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#preact) - `@json-canvas-viewer/preact`
+- Vanilla JS/TS: [natural support](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#vanilla-jsts) - `json-canvas-viewer`
+- Prerendering: [`renderToString`](https://github.com/hesprs/json-canvas-viewer/wiki/4-%F0%9F%96%87%EF%B8%8F-Prerendering) - `json-canvas-viewer`
+- Vite: [Vite Plugin](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#vite) - `vite-plugin-json-canvas`
+- Vue: [Vue Component](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#vue) - `@json-canvas-viewer/vue`
+- React: [React Component](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#react) - `@json-canvas-viewer/react`
+- Preact: [Preact Component](https://github.com/hesprs/json-canvas-viewer/wiki/1-%F0%9F%9A%80-Quick-Start#preact) - `@json-canvas-viewer/preact`
 
-For more about JSON Canvas Viewer, please go to the [GitHub Repo](https://github.com/hesprs/json-canvas-viewer).
+Prerendering deserves its own word. A viewer instance can be rendered to a static HTML string via `renderToString`, so a canvas-heavy page ships prerendered markup instead of waiting for client JavaScript. Few viewers can do this at all.
+
+## Modules
+
+Out-of-the-box extensibility and tree-shaking, powered by the [SynthKernel](/researches/synthkernel) architecture. Current optional modules:
+
+- [`Minimap`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#minimap) for easy navigation
+- [`Controls`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#controls) displays zoom in/out and fullscreen buttons
+- [`MistouchPreventer`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#mistouch-preventer) prevents the canvas from intercepting page scroll
+- [`DebugPanel`](https://github.com/hesprs/json-canvas-viewer/wiki/3-%F0%9F%A7%A9-Modules#debug-panel) displays scale and position data
+
+## History
+
+The project changed architecture three times in its first six weeks. It was born in June 2025 as a clone of [obsidian-canvas-web-renderer](https://github.com/sofanati-nour/obsidian-canvas-web-renderer), named Obsidian-Canvas-Renderer, an iframe you drop into a page. v2, the "Unprecedented Refactor", moved it into the Node.js ecosystem as a class-based web component. Sixteen days later, v3 was a complete strict-TypeScript rewrite that split the monolithic class into 8 sub-classes, renamed the project to JSON Canvas Viewer, and created the npm package the same day.
+
+Large-scale rewrite never stops, and soon original clone's code became unrecognizable. This viewer is the birthplace of two of my other projects. Between October 2025 and January 2026 its architecture fluctuated from a manual registry to OmniKernel, a registry-based kernel project now buried in time, and then, in one commit, to a dependency-injected module system. The interaction layer became [Pointeract](/projects/pointeract), and the module system became the blueprint [SynthKernel](/researches/synthkernel) was named from (the viewer has since aligned with it). The v4 line restructured the whole thing into the monorepo with the framework adaptors as standalone packages.
+
+If you knew this project as Obsidian-Canvas-Renderer, you are in the right place.
 
 ## License
 

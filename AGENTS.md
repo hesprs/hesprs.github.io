@@ -11,4 +11,4 @@ This project is a VitePress personal portfolio website hosted on GitHub pages.
 - `bun fix`: format and fix fixable lint errors (must run before `bun check`).
 - `bun dev`: start a dev server.
 - `bun check`: checks types, lint, and format, doesn't change code.
-- `bun run build`: build the website.
+- `bun compile`: build the website.
