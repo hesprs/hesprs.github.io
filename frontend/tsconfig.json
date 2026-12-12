@@ -1,0 +1,16 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"jsx": "preserve",
+		"jsxImportSource": "vue",
+		"paths": {
+			"@": ["./pages"],
+			"@/*": ["./pages/*"],
+			"$": ["./.vitepress/theme"],
+			"$/*": ["./.vitepress/theme/*"]
+		},
+		"types": ["vitepress/client"]
+	},
+	"include": [".vitepress/**/*", "pages/**/*", "public/**/*"],
+	"contentMappers": [{ "package": "vize", "extensions": [".vue"] }]
+}

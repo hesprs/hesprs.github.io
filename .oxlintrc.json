@@ -127,6 +127,13 @@
 		"no-unsafe-class-instance-assignment": "off", // https://github.com/oxc-project/oxc/issues/30457
 		"vue/max-props": ["warn", { "maxProps": 5 }]
 	},
+	"overrides": [
+		{
+			"files": ["*.config.ts", "config.ts", "*.test.ts"],
+			"rules": { "import/no-nodejs-modules": "off" }
+		}
+	],
+	"globals": { "Bun": "readonly" },
 	"env": { "builtin": true, "node": true, "browser": true, "vue": true },
 	"ignorePatterns": ["**/node_modules/**", "**/dist/**", "*.js"],
 	"options": { "typeAware": true }
