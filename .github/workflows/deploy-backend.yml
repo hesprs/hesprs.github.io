@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-slim
     env:
       CF_SEND_TELEMETRY: "false"
+    environment:
+      name: cloudflare-worker
 
     steps:
       - name: Checkout
@@ -32,7 +34,7 @@ jobs:
         run: bun install
 
       - name: Apply D1 migrations
-        run: bun cf d1 migrations apply 8a522fa9-c5c7-4b72-9998-d730be21a712 --remote --dir migrations
+        run: bun cf d1 migrations apply 8a522fa9-c5c7-4b72-9998-d730be21a712
         working-directory: backend
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
