@@ -3,29 +3,22 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "vitepress dev",
-		"compile": "vitepress build",
-		"preview": "vitepress preview",
-		"fix": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint --fix && bun fmt",
-		"check": "tsrs --runExternalCode && TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint && bun fmt --check"
+		"dev": "turbo run dev",
+		"compile": "turbo run compile",
+		"fix": "turbo run fix",
+		"check": "turbo run check",
+		"tests": "turbo run tests"
 	},
-	"dependencies": {
-		"@json-canvas-viewer/vue": "^1.1.1",
-		"@tabler/icons-vue": "^3.56.0",
-		"@vueuse/motion": "^3.0.3",
-		"vitepress": "^2.0.0-alpha.21",
-		"vitepress-theme-trito": "^1.3.2",
-		"vue": "^3.5.47"
-	},
+	"workspaces": [
+		"./frontend",
+		"./backend",
+		"./shared"
+	],
 	"devDependencies": {
 		"@types/bun": "^1.4.5",
-		"@vitejs/plugin-vue-jsx": "^5.1.7",
 		"oxlint": "^1.97.0",
-		"sass-embedded": "^1.109.0",
 		"tsrs": "^7.1.0-rc.2",
-		"vite": "^8.4.2",
-		"vite-plugin-json-canvas": "^1.0.1",
-		"vize": "^0.866.0"
+		"turbo": "^2.11.14"
 	},
-	"packageManager": "bun@1.3.13"
+	"packageManager": "bun@1.4.4"
 }

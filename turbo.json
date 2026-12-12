@@ -1,0 +1,19 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"ui": "stream",
+	"noUpdateNotifier": true,
+	"concurrency": "100%",
+	"agentGuidance": false,
+	"globalDependencies": ["bunfig.toml", ".oxlintrc.json"],
+	"tasks": {
+		"compile": {
+			"dependsOn": ["^compile"],
+			"outputs": ["dist/**", ".cloudflare/output/**"],
+			"cache": true
+		},
+		"dev": { "dependsOn": ["^compile"], "persistent": true },
+		"fix": { "dependsOn": ["^compile"], "cache": true },
+		"check": { "dependsOn": ["^compile"], "cache": true },
+		"tests": { "dependsOn": ["^compile", "compile"], "cache": true }
+	}
+}
