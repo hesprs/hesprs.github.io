@@ -198,7 +198,7 @@ function switchMode() {
 			</span>
 			<p>{{ mode === 'register' ? i18n.success : i18n.unregisterDone }}</p>
 			<button class="link" type="button" @click="showForm('register')">
-				<IconArrowLeft :size="14" :stroke-width="2" />
+				<IconArrowLeft :size="14" :stroke-witch="2" />
 				{{ i18n.back }}
 			</button>
 		</article>

@@ -11,17 +11,17 @@
 	},
 	"dependencies": {
 		"@json-canvas-viewer/vue": "^1.1.1",
-		"@tabler/icons-vue": "^3.56.0",
+		"@tabler/icons-vue": "^3.59.0",
 		"@vueuse/motion": "^3.0.3",
 		"vitepress": "^2.0.0-alpha.21",
-		"vitepress-theme-trito": "^1.3.2",
+		"vitepress-theme-trito": "^1.3.3",
 		"vue": "^3.5.47",
 		"@repo/shared": "workspace:*"
 	},
 	"devDependencies": {
 		"@vitejs/plugin-vue-jsx": "^5.1.7",
-		"sass-embedded": "^1.109.0",
+		"sass-embedded": "^2.1.0",
 		"vite-plugin-json-canvas": "^1.0.1",
-		"vize": "^0.866.0"
+		"vize": "^0.916.0"
 	}
 }
