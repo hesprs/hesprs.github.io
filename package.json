@@ -16,9 +16,9 @@
 	],
 	"devDependencies": {
 		"@types/bun": "^1.4.5",
-		"oxlint": "^1.97.0",
-		"tsrs": "^7.1.0-rc.2",
-		"turbo": "^2.11.14"
+		"oxlint": "^1.98.0",
+		"tsrs": "^7.1.0-rc.5",
+		"turbo": "^2.11.17"
 	},
 	"packageManager": "bun@1.4.4"
 }

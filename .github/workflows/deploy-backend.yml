@@ -4,7 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - backend/**
+      - backend/src/**
+      - backend/migrations/**
+      - backend/cloudflare.config.ts
+      - backend/vite.config.ts
       - .github/workflows/deploy-backend.yml
   workflow_dispatch:
 
@@ -19,7 +22,7 @@ jobs:
   deploy:
     runs-on: ubuntu-slim
     env:
-      CF_SEND_TELEMETRY: "false"
+      CF_SEND_TELEMETRY: 'false'
     environment:
       name: cloudflare-worker
 
