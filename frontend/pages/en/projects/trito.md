@@ -106,4 +106,4 @@ All configurable CSS variables live in [`src/styles/vars.scss`](https://github.c
 
 Trito is adapted from the VitePress default theme and released under the [MIT License](https://mit-license.org/).
 
-Copyright ©️ 2025-2026 Hesprs (Hēsperus) (modifications), 2019-2025 Yuxi (Evan) You (unchanged parts)
+Copyright ©️ 2025-2027 Hesprs (Hēsperus) (modifications), 2019-2025 Yuxi (Evan) You (unchanged parts)

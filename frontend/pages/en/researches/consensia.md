@@ -60,4 +60,4 @@ Because ASCs run off-chain for as long as the work takes, TLSNotary-style proofs
 
 ## License
 
-This page and the Consensia blueprint are released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)<br>Copyright © 2026 Hēsperus
+This page and the Consensia blueprint are released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)<br>Copyright © 2026-2027 Hēsperus

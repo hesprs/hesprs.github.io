@@ -107,4 +107,4 @@ Trito 的扩展方式与默认主题完全一致，请参阅官方文档中的[�
 
 Trito 改编自 VitePress 默认主题，基于 [MIT 许可证](https://mit-license.org/) 开源。
 
-版权所有 ©️ 2025-2026 Hesprs (Hēsperus)（修改部分）、2019-2025 Yuxi (Evan) You（未改动部分）
+版权所有 ©️ 2025-2027 Hesprs (Hēsperus)（修改部分）、2019-2025 Yuxi (Evan) You（未改动部分）

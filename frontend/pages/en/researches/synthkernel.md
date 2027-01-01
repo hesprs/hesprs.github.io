@@ -93,4 +93,4 @@ SynthKernel is an **experimental, open-source research project** maintained by H
 
 - **Architecture Whitepaper & README:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Agent Skill & `synthkernel` npm package:** [MIT License](https://mit-license.org/)
-- **Copyright:** © 2026 Hesprs (Hēsperus)
+- **Copyright:** © 2026-2027 Hesprs (Hēsperus)
