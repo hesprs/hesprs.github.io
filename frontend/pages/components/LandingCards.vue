@@ -308,7 +308,8 @@ onUnmounted(pause);
 
 const contactKey = 'Hesperus';
 const unveil = (encoded: string) =>
-	[...atob(encoded)]
+	atob(encoded)
+		.split('')
 		.map((c, i) =>
 			String.fromCharCode(c.charCodeAt(0) ^ contactKey.charCodeAt(i % contactKey.length)),
 		)

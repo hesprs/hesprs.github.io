@@ -60,4 +60,4 @@ Consensia 是一份早期阶段的概念性 L1 区块链蓝图，以 [BLUEPRINT.
 
 ## 许可证
 
-本页面与 Consensia 蓝图依据 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 发布<br>版权所有 © 2026 Hēsperus
+本页面与 Consensia 蓝图依据 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 发布<br>版权所有 © 2026-2027 Hēsperus

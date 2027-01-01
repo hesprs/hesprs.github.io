@@ -93,4 +93,4 @@ SynthKernel 是由 Hēsperus 维护的**实验性开源研究项目**。
 
 - **架构白皮书与 README：**[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Agent Skill 与 `synthkernel` npm 包：**[MIT 许可证](https://mit-license.org/)
-- **版权：**© 2026 Hesprs (Hēsperus)
+- **版权：**© 2026-2027 Hesprs (Hēsperus)

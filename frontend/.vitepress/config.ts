@@ -30,7 +30,7 @@ export default defineConfig<ThemeConfig>({
 			lang: 'en',
 			themeConfig: {
 				footer: {
-					copyright: 'Copyright © 2025-2026 Hēsperus',
+					copyright: 'Copyright © 2025-2027 Hēsperus',
 					message:
 						'Content licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> License',
 				},
@@ -74,7 +74,7 @@ export default defineConfig<ThemeConfig>({
 			lang: 'zh-Hans',
 			themeConfig: {
 				footer: {
-					copyright: '版权所有 © 2025-2026 Hēsperus',
+					copyright: '版权所有 © 2025-2027 Hēsperus',
 					message:
 						'内容依据 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可证授权。',
 				},
