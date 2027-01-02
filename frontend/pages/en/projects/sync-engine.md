@@ -36,7 +36,7 @@ useLinkIcons({
 
 ## Introduction
 
-Sync Engine is a vault synchronization plugin for Obsidian that talks to your own storage: WebDAV, S3, Google Drive, or Dropbox. The core ships the infrastructure only; backends and features are modules, so nothing you don't use is bundled in, and anything missing can be installed, written, or contributed.
+Sync Engine is a vault synchronization plugin for Obsidian that talks to your own storage: WebDAV, S3, Google Drive, Dropbox, or Yandex Disk. The core ships the infrastructure only; backends and features are modules, so nothing you don't use is bundled in, and anything missing can be installed, written, or contributed.
 
 Documentation lives at [sync.consensia.cc](https://sync.consensia.cc): usage guides, the module list, permission claims, benchmarking, and module development.
 
