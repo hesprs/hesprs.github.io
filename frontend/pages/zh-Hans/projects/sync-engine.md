@@ -36,7 +36,7 @@ useLinkIcons({
 
 ## 简介
 
-Sync Engine 是一款 Obsidian 仓库同步插件，与你的自有存储通信：WebDAV、S3、Google Drive 或 Dropbox。核心只交付基础设施，后端与功能都来自模块，因此你用不到的功能不会被捆绑进来，缺少的则可以安装、自行编写或参与贡献。
+Sync Engine 是一款 Obsidian 仓库同步插件，与你的自有存储通信：WebDAV、S3、Google Drive、Dropbox 或 Yandex Disk。核心只交付基础设施，后端与功能都来自模块，因此你用不到的功能不会被捆绑进来，缺少的则可以安装、自行编写或参与贡献。
 
 文档位于 [sync.consensia.cc](https://sync.consensia.cc)，涵盖使用指南、模块列表、权限声明、基准测试与模块开发。
 
