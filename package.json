@@ -15,10 +15,10 @@
 		"./shared"
 	],
 	"devDependencies": {
-		"@types/bun": "^1.4.5",
-		"oxlint": "^1.98.0",
-		"tsrs": "^7.1.0-rc.5",
-		"turbo": "^2.11.17"
+		"@types/bun": "^1.5.0",
+		"oxlint": "^1.100.0",
+		"tsrs": "^7.1.2",
+		"turbo": "^2.11.19"
 	},
-	"packageManager": "bun@1.4.4"
+	"packageManager": "bun@1.5.0"
 }
